@@ -1,20 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:ember_quest_demo/ember_quest.dart';
+import 'package:ember_quest_demo/overlays/game_over_menu.dart';
+import 'package:ember_quest_demo/overlays/main_menu.dart';
+import 'package:flame/game.dart';
+import 'package:flutter/widgets.dart';
 
 void main() {
-  runApp(const MainApp());
-}
-
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
-    );
-  }
+  runApp(
+    GameWidget<EmberQuestGame>.controlled(
+      gameFactory: EmberQuestGame.new,
+      overlayBuilderMap: {
+        'MainMenu': (_, game) => MainMenu(game: game),
+        'GameOver': (_, game) => GameOver(game: game),
+      },
+      initialActiveOverlays: const ['MainMenu'],
+    ),
+  );
 }
